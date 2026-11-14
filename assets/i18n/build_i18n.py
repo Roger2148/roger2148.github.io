@@ -271,6 +271,9 @@ E("5th Artificial Intelligence and Cloud Computing Conference (AICCC), Osaka, Ja
 E("External Funding Contributions", "外部科研经费", "外部研究資金")
 E("Read more", "展开", "詳しく")
 E("Show less", "收起", "閉じる")
+E("WPI-IRCN Retreat Brainstorming Awards, UTokyo • 2026–2027", "WPI-IRCN Retreat 头脑风暴奖，东京大学 • 2026–2027", "WPI-IRCN リトリート・ブレインストーミング賞、東京大学 • 2026–2027")
+E("Temporal kernel representations and spectral measurements of developing biological networks", "发育中生物网络的时间核表征与谱测量", "発達する生体ネットワークの時間カーネル表現とスペクトル測定")
+E("¥604,064 • Collaborator", "¥604,064 • 合作者", "¥604,064 • 共同研究者")
 E("UTokyo Global Activity Support Program for Young Researchers • 2026–2027", "东京大学青年研究者国际活动支援计划 • 2026–2027", "東京大学 若手研究者国際活動支援プログラム • 2026–2027")
 E("International research dispatch support to develop global networks and international capabilities through overseas research activities",
   "支持海外研究派遣，以拓展国际网络与国际研究能力", "海外での研究活動を通じて国際的なネットワークと能力を育てるための研究派遣支援")
