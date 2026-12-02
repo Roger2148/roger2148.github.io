@@ -19,7 +19,7 @@ and one header (the nav). Every page ends with the same `#contact` block.
 | `index.html` | About me | hero (photo, name, links, three "doors"), `#about`, `#experience`, `#education`, `#more`, `#contact` |
 | `research.html` | As a Researcher | `#activities`, `#research` (5 topic cards), `#publications`, `#presentations`, `#funding`, `#contact` |
 | `developer.html` | As a Developer | `#projects` (one `article.dev-project` per project), `#contact` |
-| `music.html` | As a Music Lover | `#music` (featured Bilibili player), `#covers` (playlist), `#artists`, `#contact` |
+| `music.html` | As a Music Lover | `#artists` (short lede + artist row), `#contact` |
 | `topic-sode.html`, `topic-vision.html`, `topic-xenovert.html`, `topic-reservoir.html`, `topic-temporal.html` | (under As a Researcher) | `#topic` (paragraph + media), `#related` (links to works), `#contact` |
 
 **The nav is duplicated in all 9 HTML files.** Any change to a menu (new item, renamed
@@ -46,7 +46,7 @@ Assets:
 | `assets/activities/` | photos and posters for Activities cards | JPEG, long side ≤ 1600 px, EXIF orientation baked in |
 | `assets/video/` | research demo videos + poster frames (`name.mp4` + `name.jpg`) | H.264 1080p, CRF 26, `+faststart`; drop silent audio |
 | `assets/dev/` | developer page media (screenshots, demo clips, YouTube thumbnail) | same rules |
-| `assets/music/` | Bilibili covers `BVxxxx.jpg` (640×400), `avatar.jpg`, `artists/*.jpg` (240×240) | downloaded once, served locally |
+| `assets/music/` | `artists/*.jpg` (240×240) | downloaded once, served locally |
 | `assets/temp/` | **originals, git-ignored** | never commit; put raw files here |
 | `slide/` | research topic card images | |
 
@@ -78,16 +78,6 @@ ffmpeg -y -ss 2 -i assets/video/OUT.mp4 -frames:v 1 -q:v 4 assets/video/OUT.jpg 
 ```
 Check whether audio is real before keeping it: `ffmpeg -i IN.mp4 -vn -af volumedetect -f null - 2>&1 | grep mean_volume` (about −91 dB means silent).
 Typical result: a 100 MB screen recording becomes 2 to 11 MB.
-
-**Bilibili video list** (public API, no login; the space page itself needs login):
-```bash
-UA="Mozilla/5.0"; curl -s -c cj.txt -A "$UA" https://www.bilibili.com/ -o /dev/null
-curl -s -b cj.txt -A "$UA" "https://api.bilibili.com/x/polymer/web-space/seasons_archives_list?mid=26533739&season_id=8435205&page_num=1&page_size=30"
-```
-(`mid` 26533739 = Pikaaaaaaachu; `season_id` 8435205 = 合集·Fujii Kaze; list all collections with
-`…/seasons_series_list?mid=26533739&page_num=1&page_size=20`.) Each archive gives `bvid`, `title`,
-`pubdate`, `duration`, `stat.view`, `pic`. Cover: `curl -A "$UA" -H "Referer: https://www.bilibili.com/" "<pic>@640w_400h_1c.jpg" -o assets/music/<bvid>.jpg`.
-Embed URL used by the player: `https://player.bilibili.com/player.html?bvid=<bvid>&page=1&high_quality=1&danmaku=0&autoplay=1`.
 
 **YouTube channel avatar + subscriber count** (for the artists row):
 ```bash
@@ -222,21 +212,8 @@ Add `dev-project--flip` to put media on the right (currently all cards have medi
 
 **Also**: add the project to the "As a Developer" menu in **all 9 files**: a desktop `nav-menu` li with the next `nav-menu__num`, and a phone `nav-mobile__group` link. Keep labels short.
 
-### 3.7 New Bilibili cover
-**Where**: `music.html` → `#covers` → `div.music-grid`, newest first.
-
-**Ask**: the video link or BV id (everything else comes from the API) · display song name · optional note (`Ballad ver.`, `Live at …`).
-
-Steps: fetch the archive with the API recipe (section 2) to get `pubdate`, `duration`, `stat.view`, `pic`; download the cover to `assets/music/<bvid>.jpg`; insert:
-```html
-<button type="button" class="music-tile" data-bvid="BV…" data-name="SONG" data-sub="NOTE OR EMPTY" data-date="Mon YYYY" data-dur="M:SS" data-views="NNN" title="ORIGINAL TITLE">
-    <span class="music-tile__cover"><img src="assets/music/BV….jpg" alt="" loading="lazy"><span class="music-tile__dur">M:SS</span></span>
-    <span class="music-tile__name">SONG</span>
-    <span class="music-tile__meta">NOTE · Mon YYYY</span>            <!-- omit "NOTE · " when empty -->
-</button>
-```
-Update the count in the lede ("17 covers so far") and in the nav hint "All 17 covers on Bilibili" (all 9 files).
-To change the default featured video: set `#bili-stage[data-bvid]`, `#bili-cover[src]`, `#bili-title`, `#bili-meta`, `#bili-link[href]`, and move `is-current` to that tile.
+### 3.7 (removed)
+The Bilibili covers, player and channel link were taken off the site for privacy (Dec 2026). Do not add Bilibili links, video ids or cover thumbnails back.
 
 ### 3.8 New favourite artist
 **Where**: `music.html` → `#artists` → `div.artists-grid`.
@@ -297,8 +274,6 @@ venues, song titles and tech names deliberately stay English (see `SKIP` in `lan
 3. Rebuild: `conda run -n bcpnn_local python assets/i18n/build_i18n.py` → writes `zh-Hans.json`, `zh-Hant.json` (OpenCC + `OVERRIDE_HANT`), `ja.json`.
 4. Check: with the page in English, `collect().strings.filter(s => !dict[s])` against each JSON should list only strings meant to stay English.
 
-Dynamic strings assembled by `site.js` (music "views", month labels, playlist notes) go through `window.__I18N.t()`; the dictionary has every `Mon YYYY` for 2025–2027 and each playlist note, so new covers only need a note entry if the note is new.
-
 Key collector for all nine pages: serve the site and open `http://127.0.0.1:8070/assets/i18n/collect.html`.
 It lists every key not yet in `zh-Hans.json` (lightbox captions included) and dumps the full key list as JSON.
 
@@ -321,7 +296,7 @@ so re-share with a `?v=2` suffix to see a change.
 1. Serve locally and load every touched page; check the phone width too (nav, cards, no horizontal scroll).
 2. If the nav changed: `grep -c "NEW LABEL" index.html research.html developer.html music.html topic-*.html` must show 1 in every file.
 3. New media: file sizes sane (`du -sh assets/*`), nothing from `assets/temp/` staged (`git status`).
-4. Video, YouTube and Bilibili players: press play once in a real browser after deploy; headless checks cannot verify playback.
+4. Video and YouTube players: press play once in a real browser after deploy; headless checks cannot verify playback.
 5. If any English text changed: dictionaries rebuilt (3.11) and the page checked once in 日本語 or 中文.
 6. Commit message: one line saying what changed, plus bullets if several things.
 

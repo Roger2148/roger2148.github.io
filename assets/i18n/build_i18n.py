@@ -3,8 +3,7 @@
 
 Keys are the English innerHTML of leaf text elements exactly as the browser
 serialises them (whitespace collapsed, `&` as `&amp;`, SVGs tokenised as {svg0}, …),
-plus page titles, lightbox captions and the strings site.js assembles at runtime
-(month labels, "views"). Values keep the same inline tags. Anything not listed
+plus page titles and lightbox captions. Values keep the same inline tags. Anything not listed
 stays English on the site: names, paper titles, venues, song titles, tech names.
 
 Run:  conda run -n bcpnn_local python assets/i18n/build_i18n.py
@@ -72,10 +71,6 @@ E("A paper as a walkable 3D scene", "把论文做成可以走进去的 3D 场景
 E("Local AI speaking practice", "本地运行的 AI 口语练习", "ローカルAIで会話練習")
 E("As a Music Lover{svg0}", "音乐爱好者{svg0}", "音楽好きとして{svg0}")
 E("As a Music Lover", "音乐爱好者", "音楽好きとして")
-E("Piano &amp; voice", "钢琴弹唱", "ピアノ弾き語り")
-E("Fujii Kaze covers, now playing", "藤井风翻唱，正在播放", "藤井風カバー、再生中")
-E("The playlist", "播放列表", "プレイリスト")
-E("All 17 covers on Bilibili", "Bilibili 上的全部 17 首翻唱", "Bilibili のカバー全17曲")
 E("Favorite artists", "喜欢的音乐人", "好きなアーティスト")
 E("Who I keep coming back to", "百听不厌的那些人", "何度も聴き返す人たち")
 E("Contact", "联系", "連絡先")
@@ -329,27 +324,9 @@ E("You talk in Japanese or English, the app transcribes it, a local language mod
   "日本語か英語で話すと、アプリが文字起こしをし、ローカルの言語モデルが先生として添削つきで答え、その返事を音声で読み上げます。話題の提案、添削の強さ調整、履歴の保存に対応し、家庭内ネットワークならスマホからも使えます。クラウドも API キーも不要。")
 
 # ---------------------------------------------------------------- music
-E("Now playing", "正在播放", "再生中")
-E("Jun 2026 · 5:46 · 760 views", "2026年6月 · 5:46 · 760 次播放", "2026年6月 · 5:46 · 760 回再生")
-E("views", "次播放", "回再生")
-E("Pick any cover below to play it here. The player streams from Bilibili, so it is fast in China and a little slower elsewhere.",
-  "点击下面任意一首，在这里播放。播放器从 Bilibili 拉流，在中国很快，其他地区稍慢。",
-  "下のカバーを選ぶとここで再生されます。プレーヤーは Bilibili から配信されるため、中国では速く、それ以外の地域では少し遅めです。")
-E("Watch on Bilibili ↗", "在 Bilibili 观看 ↗", "Bilibili で見る ↗")
-E("All covers", "全部翻唱", "すべてのカバー")
-for _m, _zh in (("Jan", "1"), ("Feb", "2"), ("Mar", "3"), ("Apr", "4"), ("May", "5"), ("Jun", "6"), ("Jul", "7"), ("Aug", "8"), ("Sep", "9"), ("Oct", "10"), ("Nov", "11"), ("Dec", "12")):
-    for _y in ("2025", "2026", "2027"):
-        E(f"{_m} {_y}", f"{_y}年{_zh}月", f"{_y}年{_zh}月")
-E("Ballad ver.", "Ballad 版", "バラード ver.")
-E("Ballad ver. · Mar 2026", "Ballad 版 · 2026年3月", "バラード ver. · 2026年3月")
-E("“Feelin’ Good” at Nissan Stadium ver.", "“Feelin’ Good” 日产体育场版", "“Feelin’ Good” 日産スタジアム ver.")
-E("“Feelin’ Good” at Nissan Stadium ver. · Feb 2026", "“Feelin’ Good” 日产体育场版 · 2026年2月", "“Feelin’ Good” 日産スタジアム ver. · 2026年2月")
-E("Live at the IRCN welcome party", "IRCN 迎新会现场", "IRCN 歓迎会でのライブ")
-E("Live at the IRCN welcome party · Dec 2025", "IRCN 迎新会现场 · 2025年12月", "IRCN 歓迎会でのライブ · 2025年12月")
-E("first take", "初版", "初回テイク")
-E("first take · Oct 2025", "初版 · 2025年10月", "初回テイク · 2025年10月")
-E("with the 花 intro", "带《花》前奏", "「花」のイントロつき")
-E("with the 花 intro · Aug 2025", "带《花》前奏 · 2025年8月", "「花」のイントロつき · 2025年8月")
+E("I play piano and sing at home. These are the artists I keep coming back to.",
+  "我平时在家弹钢琴、唱歌。这些是我百听不厌的音乐人。",
+  "家でピアノを弾いて歌っています。何度も聴き返すアーティストたちです。")
 E("Piano &amp; voice<br>Okayama soul<br>5.5M on YouTube", "钢琴与歌声<br>冈山灵魂乐<br>YouTube 550万订阅", "ピアノと歌<br>岡山発のソウル<br>YouTube 登録者 550万")
 E("Singer-songwriter<br>Piano ballads<br>295K on YouTube", "唱作人<br>钢琴抒情曲<br>YouTube 29.5万订阅", "シンガーソングライター<br>ピアノバラード<br>YouTube 登録者 29.5万")
 E("Alt-rock trio<br>Shoegaze warmth<br>470K on YouTube", "另类摇滚三人组<br>温暖的 shoegaze<br>YouTube 47万订阅", "オルタナロック・トリオ<br>あたたかなシューゲイズ<br>YouTube 登録者 47万")

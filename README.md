@@ -9,7 +9,7 @@ Heng Zhang's personal site, served by GitHub Pages from `master`.
 
 **Updating the site:** see [`skills/update-website.md`](skills/update-website.md). It lists, for every
 kind of change (new paper, paper accepted, talk or poster, activity photos, topic page, developer project,
-Bilibili cover, favourite artist, funding, CV lines), where it goes, what information to supply, the exact
+favourite artist, funding, CV lines), where it goes, what information to supply, the exact
 markup, and the media conversion commands.
 
 Preview locally: `python3 -m http.server 8070 --bind 127.0.0.1` then open http://127.0.0.1:8070/.

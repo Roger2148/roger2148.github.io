@@ -233,31 +233,3 @@ document.addEventListener('click', function (e) {
     f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     box.appendChild(f);
 });
-
-// Music page: click-to-load Bilibili player + playlist that swaps the featured video
-(function () {
-    const stage = document.getElementById('bili-stage'); if (!stage) return;
-    const cover = document.getElementById('bili-cover'), title = document.getElementById('bili-title'), meta = document.getElementById('bili-meta'), link = document.getElementById('bili-link');
-    function play(bvid) {
-        stage.dataset.bvid = bvid;
-        let f = stage.querySelector('iframe');
-        if (!f) { f = document.createElement('iframe'); f.allowFullscreen = true; f.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture'); f.setAttribute('scrolling', 'no'); stage.appendChild(f); }
-        f.src = 'https://player.bilibili.com/player.html?bvid=' + bvid + '&page=1&high_quality=1&danmaku=0&autoplay=1';
-        stage.classList.add('is-playing');
-    }
-    stage.addEventListener('click', function () { if (!stage.classList.contains('is-playing')) play(stage.dataset.bvid); });
-    document.querySelectorAll('.music-tile').forEach(function (t) {
-        t.addEventListener('click', function () {
-            const d = t.dataset;
-            document.querySelectorAll('.music-tile.is-current').forEach(function (x) { x.classList.remove('is-current'); });
-            t.classList.add('is-current');
-            if (cover) cover.src = 'assets/music/' + d.bvid + '.jpg';
-            if (title) title.textContent = d.name;
-            const tr = (s) => (window.__I18N ? window.__I18N.t(s) : s);
-            if (meta) meta.textContent = (d.sub ? tr(d.sub) + ' · ' : '') + tr(d.date) + ' · ' + d.dur + ' · ' + Number(d.views).toLocaleString() + ' ' + tr('views');
-            if (link) link.href = 'https://www.bilibili.com/video/' + d.bvid;
-            play(d.bvid);
-            document.getElementById('music').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-    });
-})();
