@@ -327,11 +327,11 @@ E("You talk in Japanese or English, the app transcribes it, a local language mod
 E("I play piano and sing at home. These are the artists I keep coming back to.",
   "我平时在家弹钢琴、唱歌。这些是我百听不厌的音乐人。",
   "家でピアノを弾いて歌っています。何度も聴き返すアーティストたちです。")
-E("Piano &amp; voice<br>Okayama soul<br>5.5M on YouTube", "钢琴与歌声<br>冈山灵魂乐<br>YouTube 550万订阅", "ピアノと歌<br>岡山発のソウル<br>YouTube 登録者 550万")
-E("Singer-songwriter<br>Piano ballads<br>295K on YouTube", "唱作人<br>钢琴抒情曲<br>YouTube 29.5万订阅", "シンガーソングライター<br>ピアノバラード<br>YouTube 登録者 29.5万")
-E("Alt-rock trio<br>Shoegaze warmth<br>470K on YouTube", "另类摇滚三人组<br>温暖的 shoegaze<br>YouTube 47万订阅", "オルタナロック・トリオ<br>あたたかなシューゲイズ<br>YouTube 登録者 47万")
-E("Singer-songwriter<br>Big ballads<br>1.3M on YouTube", "唱作人<br>大气抒情曲<br>YouTube 126万订阅", "シンガーソングライター<br>壮大なバラード<br>YouTube 登録者 126万")
-E("n-buna &amp; suis<br>Literary pop<br>4.0M on YouTube", "n-buna &amp; suis<br>文学感流行乐<br>YouTube 400万订阅", "n-buna &amp; suis<br>文学的なポップ<br>YouTube 登録者 400万")
+E("Piano &amp; voice<br>Okayama soul<br>5.7M on YouTube", "钢琴与歌声<br>冈山灵魂乐<br>YouTube 570万订阅", "ピアノと歌<br>岡山発のソウル<br>YouTube 登録者 570万")
+E("Singer-songwriter<br>Piano ballads<br>308K on YouTube", "唱作人<br>钢琴抒情曲<br>YouTube 30.8万订阅", "シンガーソングライター<br>ピアノバラード<br>YouTube 登録者 30.8万")
+E("HoYoverse music studio<br>Game soundtracks<br>588K on YouTube", "米哈游旗下音乐团队<br>游戏原声<br>YouTube 58.8万订阅", "HoYoverse の音楽スタジオ<br>ゲームサウンドトラック<br>YouTube 登録者 58.8万")
+E("Singer-songwriter<br>Genre-hopping pop<br>2.6M on YouTube", "唱作人<br>不拘一格的流行乐<br>YouTube 261万订阅", "シンガーソングライター<br>ジャンルを越えるポップ<br>YouTube 登録者 261万")
+E("n-buna &amp; suis<br>Literary pop<br>4.1M on YouTube", "n-buna &amp; suis<br>文学感流行乐<br>YouTube 410万订阅", "n-buna &amp; suis<br>文学的なポップ<br>YouTube 登録者 410万")
 
 # ---------------------------------------------------------------- topic pages (shared chrome)
 E("← Research interests", "← 研究方向", "← 研究テーマ")
